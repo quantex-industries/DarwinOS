@@ -1,0 +1,47 @@
+name: Darwin Windows build
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - 'launcher/**'
+      - 'scripts/**'
+      - '*.ps1'
+      - '.github/workflows/windows-release.yml'
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Darwin Windows executable
+        run: cargo build --release --manifest-path desktop/Cargo.toml
+      - name: Assemble portable package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dist = Join-Path $env:RUNNER_TEMP 'Darwin-Windows-x64'
+          New-Item -ItemType Directory -Force $dist | Out-Null
+          Copy-Item desktop/target/release/darwin.exe (Join-Path $dist 'Darwin.exe')
+          Copy-Item -Recurse launcher (Join-Path $dist 'launcher')
+          Copy-Item -Recurse scripts (Join-Path $dist 'scripts')
+          Copy-Item Run-Darwin.ps1,Update-Darwin.ps1,README.md,LICENSE,THIRD-PARTY-NOTICES.md $dist
+          Compress-Archive -Path (Join-Path $dist '*') -DestinationPath (Join-Path $env:GITHUB_WORKSPACE 'Darwin-Windows-x64.zip') -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Darwin-Windows-x64
+          path: Darwin-Windows-x64.zip
+          if-no-files-found: error
+      - name: Attach ZIP to tagged GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Darwin-Windows-x64.zip

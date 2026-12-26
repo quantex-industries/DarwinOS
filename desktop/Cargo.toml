@@ -1,0 +1,18 @@
+[package]
+name = "darwin"
+version = "0.3.0"
+edition = "2021"
+description = "Windows companion for building and installing the Darwin iPod nano launcher"
+authors = ["Darwin Contributors"]
+license = "MIT"
+
+[dependencies]
+eframe = { version = "=0.33.3", default-features = false, features = ["default_fonts", "glow"] }
+rfd = "0.15.2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Storage_FileSystem"] }
+
+[build-dependencies]
+winres = "0.1.12"

@@ -1,0 +1,29 @@
+# Rust build output
+**/target/
+
+# Generated firmware/packages and temporary build output
+**/build/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/*.tmp
+
+# Local WSL/device logs and backups
+*.log
+logs/
+backups/
+
+# Local settings and credentials
+.env
+.env.*
+*.local
+
+# IDE/editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Installer build output (published as GitHub Release assets, not committed)
+dist/
