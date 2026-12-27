@@ -8,6 +8,24 @@ A modern Home Screen, Control Center, a Liquid Glass music player and phone teth
 
 ![Cover Flow](docs/promo/coverflow.png)
 
+## What's new
+
+![Home Screen — app folders and Apple Music in the dock](docs/media/slides/01-hero.png)
+
+![Games Center and Tools Center app folders](docs/media/slides/02-folders.png)
+
+![Apple TV — trailers, artwork and your downloaded library](docs/media/slides/03-appletv.png)
+
+![App Store — install apps over Bluetooth tethering](docs/media/slides/04-appstore.png)
+
+![Built-in games — Temple Dash, Fort Fling, Snip It](docs/media/slides/05-games.png)
+
+![Cover Flow — turn the iPod sideways](docs/media/slides/06-coverflow.png)
+
+![Icon craft](docs/media/slides/07-icons.png)
+
+![Darwin in every iPod nano color](docs/media/slides/08-lineup.png)
+
 ## Install
 
 1. Plug in the iPod nano.
